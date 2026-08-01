@@ -1,8 +1,8 @@
 from django.shortcuts import render
 from rest_framework.response import Response
 from rest_framework.decorators import APIView
-from .models import Car
-from .serializers import CarSerializer
+from .models import Car , IshlabChiqaruvchi
+from .serializers import CarSerializer , IshlabChiqaruvchiSerializer
 from rest_framework.exceptions import NotFound
 
 
@@ -53,4 +53,14 @@ class CarDetailAPI(APIView):
         return Response(status=204)
 
 
-        
+class IshlabChiqaruvchiCreateAPI(APIView):
+    def get(self , request):
+        cars = IshlabChiqaruvchi.objects.all()
+        serializers = IshlabChiqaruvchiSerializer(cars , many = True)
+        return Response(serializers.data)
+
+    def post(self , request):
+        serializer = IshlabChiqaruvchiSerializer(data = request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
